@@ -1,0 +1,33 @@
+FOREX AUTOMATION - HOW TO USE (test build, not code-signed)
+
+1. GET TALLY READY
+   - TallyPrime: F1 (Help) > Settings > Connectivity > Client/Server configuration:
+     TallyPrime acts as = Both, Port = 9000. Restart Tally.
+     Tally.ERP 9: F12 > Advanced Configuration > acting as = Both, ODBC server = Yes, Port = 9000.
+   - Load the client's company (preferably a copy) and leave Tally on the Gateway of Tally screen.
+     Do not open reports or voucher screens while the app is reading.
+
+2. START THE APP
+   - Start menu > Forex Automation (or double-click ForexApp.exe).
+   - If Windows says "Windows protected your PC": click More info > Run anyway
+     (the test build is not code-signed yet).
+
+3. FOLLOW THE PROMPTS
+   - Click Start new working. Answer each question at the bottom of the window.
+   - Your name, then confirm the period.
+   - Closing rates at the period end for each currency shown, and their source.
+   - Last year's unrealised file (CSV: ledger, ly_unrealised, reversal_posted), or click None.
+   - Choose Calculate / Do not calculate for any ledger the rules do not cover.
+   - Final review: check the working, then click Yes to import or No to stop.
+   - After Yes: import jv_import.xml into Tally as shown on screen, then click Import done.
+
+4. YOUR FILES
+   Documents\ForexAutomation\runs\<client>_<period end>_<time>\
+   (Excel working, draft journals, Tally import file, audit log, approvals)
+
+5. PAUSE / RESUME
+   Click Do it later at the import step. To continue, click Resume a working... and choose the
+   run folder. Tick Rates, Last year's file or Decisions first to enter them again.
+
+6. SETTINGS
+   Start menu > Forex Automation settings (Tally port, currency symbols, gain/loss ledger names).

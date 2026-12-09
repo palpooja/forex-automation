@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forex-app"
+version = "0.6.4"
+description = "Forex gain/loss automation for Tally.ERP 9 and TallyPrime (UGX)"
+requires-python = ">=3.11"
+dependencies = [
+  "requests>=2.32", "defusedxml>=0.7.1", "openpyxl>=3.1", "msal>=1.28",
+  "msal-extensions>=1.2", "keyring>=25.0", "cryptography>=42.0",
+]
+
+[project.scripts]
+forex-app = "forex_app.cli:main"
+forex-wizard = "forex_app.wizard:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

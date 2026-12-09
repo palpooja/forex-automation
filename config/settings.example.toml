@@ -1,0 +1,47 @@
+# Copy to config/settings.toml (or %APPDATA%\ForexAutomation\settings.toml) and edit. No secrets here.
+
+[tally]
+url = "http://127.0.0.1:9000"     # tried first; the guided run also finds Tally on other ports
+allow_remote = false
+timeout_seconds = 300             # per request; vouchers are read by month and a slower month is split in two
+debit_is_negative = true          # confirm in calibration
+request_encoding = "utf-8"        # "utf-16" if non-English company or ledger names fail in calibration
+
+[currency_symbols]                # Tally currency symbol -> ISO code
+"$" = "USD"
+"€" = "EUR"
+"£" = "GBP"
+"KSh" = "KES"
+
+[rules]
+rule_version = "2026.1"
+base_currency = "UGX"
+zero_opening_policy = "review"
+auto_decisions = true            # decide every ledger by rule (no questions); false = ask for each ledger the rules do not cover
+materiality_ugx = 5000000
+fx_gain_loss_ledgers = ["Realised Exchange Gain/Loss", "Unrealised Exchange Gain/Loss", "Exchange Fluctuation Gain/Loss", "Realised Forex  Gain/(Loss)", "Unrealised Gain/(Loss)", "Foreign Exchange Gain / Loss", "Unrealised Forex Gain/Loss"]   # any capitals; names with exchange/forex + gain/loss are also recognised
+monetary_groups = ["Sundry Debtors", "Sundry Creditors", "Bank Accounts", "Bank OD A/c", "Cash-in-Hand", "Loans (Liability)", "Secured Loans", "Unsecured Loans", "Deposits (Asset)"]
+non_monetary_groups = ["Fixed Assets", "Investments", "Stock-in-Hand"]   # not retranslated (IAS 21)
+pl_groups = ["Sales Accounts", "Purchase Accounts", "Direct Expenses", "Indirect Expenses", "Direct Incomes", "Indirect Incomes"]
+
+[journal]
+realised_ledger = "Realised Exchange Gain/Loss"
+unrealised_ledger = "Unrealised Exchange Gain/Loss"
+voucher_type = "Journal"
+import_format_validated = false   # set true only after a clean test import (Appendix A)
+
+[approvals]
+mode = "final"                    # "final" = one yes/no at the end; "local" = gates G1-G5 on this PC; "server" = central service
+identity = "typed"                # local only: "typed" (pilot) or "windows" (approver signs in with own Windows account)
+
+[runs]
+folder = "%USERPROFILE%\\Documents\\ForexAutomation\\runs"   # keep client workings where firm policy says; %VARS% allowed
+
+[server]
+base_url = "https://forex-approvals.yourfirm.example"
+verify_tls = true
+
+[auth]
+tenant_id = "00000000-0000-0000-0000-000000000000"
+client_id = "00000000-0000-0000-0000-000000000000"
+api_scope = "api://forex-approvals/access_as_user"
